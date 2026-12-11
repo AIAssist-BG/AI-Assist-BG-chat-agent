@@ -4,7 +4,7 @@ import { HttpService } from '@nestjs/axios';
 import { CreateMessageDto } from './dto/create-message.dto';
 import { CreateThreadDto } from './dto/create-thread.dto';
 import { USER_ROLES } from './interfaces/enums';
-import { MODEL, INSTRUCTIONS, TOOLS, SUPPORTED_ACTIONS } from './assistant/config';
+import { MODEL, REASONING, INSTRUCTIONS, TOOLS, SUPPORTED_ACTIONS } from './assistant/config';
 
 require('dotenv').config();
 
@@ -39,6 +39,7 @@ export class AppService {
     try {
       let response = await this.openai.responses.create({
         model: MODEL,
+        reasoning: REASONING,
         instructions: INSTRUCTIONS,
         tools: TOOLS as any,
         conversation: thread_id,
@@ -103,6 +104,7 @@ export class AppService {
 
       response = await this.openai.responses.create({
         model: MODEL,
+        reasoning: REASONING,
         instructions: INSTRUCTIONS,
         tools: TOOLS as any,
         conversation: thread_id,
