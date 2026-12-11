@@ -4,7 +4,15 @@ const { schedule_appointment_config, schedule_appointment } = require('../tools/
 const { capture_lead_config, capture_lead } = require('../tools/capture-lead');
 const { fetch_datetime_config, fetch_datetime } = require('../tools/fetch-datetime');
 
-export const MODEL = 'gpt-4o';
+// gpt-6-luna replaces gpt-4o: OpenAI shuts gpt-4o down on 2027-01-14 and
+// names gpt-6-luna as its replacement. Same model and reasoning setting as the
+// Zoohranitel and Orient 99 assistants, which run on the same code.
+export const MODEL = 'gpt-6-luna';
+
+// Sent on every responses.create call. Only reasoning models accept it: if
+// MODEL changes to one without reasoning (gpt-4o, gpt-4.1), remove this too,
+// or every call fails with a 400 and the client only gets the fallback reply.
+export const REASONING = { effort: 'low' as const };
 
 export const INSTRUCTIONS = AXEL_INSTRUCTIONS;
 
